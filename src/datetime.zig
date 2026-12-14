@@ -372,7 +372,7 @@ pub const DateTime = struct {
         // march-based
         const month_days = [_]u8{ 31, 30, 31, 30, 31, 31, 30, 31, 30, 31, 31, 29 };
 
-        const secs = @divTrunc(dt.micros, 1_000_000) - leap_epoch;
+        const secs = @divFloor(dt.micros, 1_000_000) - leap_epoch;
 
         var days = @divTrunc(secs, 86400);
         if (@rem(secs, 86400) < 0) {
